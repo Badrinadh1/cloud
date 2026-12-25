@@ -1,3 +1,4 @@
+import os
 from flask import Flask, render_template
 import requests
 import plotly.graph_objs as go
@@ -6,8 +7,10 @@ app = Flask(__name__)
 
 # Function to fetch COVID-19 data from the API
 def fetch_covid_data():
-    url = "https://api.covidactnow.org/v2/states.json?apiKey=55599929545143aaa03b76cdbffb798d"  # Replace with the actual API endpoint
-    response = requests.get(url)
+    api_key = os.environ["COVID_ACT_NOW_API_KEY"]
+    url = "https://api.covidactnow.org/v2/states.json"
+    response = requests.get(url, params={"apiKey": api_key}, timeout=30)
+    response.raise_for_status()
     data = response.json()
     return data
 
